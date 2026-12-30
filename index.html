@@ -204,6 +204,19 @@ p{line-height:1.45;color:#dae0d9}
  #armor,.pct{font-size:12px}
  #radio{left:calc(var(--roster) + 8px);right:calc(var(--deck) + 8px);bottom:10px}
 }
+@supports (grid-template-columns:subgrid){
+ /* Share column widths so a queued order never pushes one crew's armor
+    out of line. Give the bar the remaining space after the text fits. */
+ @media(min-width:751px){
+  #roster{grid-template-columns:max-content 30px max-content minmax(max-content,1fr) minmax(16px,1fr) max-content;column-gap:6px}
+  .unit{grid-column:1/-1;grid-template-columns:subgrid;column-gap:inherit}
+  .unit .pct{min-width:4ch}
+ }
+ @media(min-width:751px) and (max-width:1100px),(min-width:751px) and (max-height:650px){
+  :root{--roster:274px}
+  #roster{grid-template-columns:max-content max-content minmax(max-content,1fr) minmax(16px,1fr) max-content;column-gap:5px}
+ }
+}
 @media(max-width:750px){
  :root{--roster:197px;--deck:255px}
  #callSign i,#brand,#meta,.unit .pct{display:none}
@@ -344,7 +357,7 @@ p{line-height:1.45;color:#dae0d9}
  </section>
 </dialog>
 <div id="loading"><section><div class="eyebrow">Foundry &nbsp; / &nbsp; Palm Cut</div><h2>DIRGE Protocol</h2><p id="loadtext">Preparing the recovery convoy…</p></section></div>
-<script>window.DIRGE_BUILD={"version":"3d366fb","updated":"2026-12-30 09:33 UTC","notes":"Track the leaping alpha at West Gate with a shoulder marker that keeps its armor clear of your crews."};window.MODELS={"Mastiff":{"url":"Mastiff.glb?v=0b3543ad9bbcacc9"},"Stalker":{"url":"Stalker.glb?v=bcc6fabb7e10697a"},"Relic":{"url":"Relic.glb?v=2e8e543bac3bcc25"},"Crane":{"url":"Crane.glb?v=0cbf5a0cafdb0877"},"Wrecker":{"url":"Wrecker.glb?v=9efecba6e6ecaabe"},"Beacon":{"url":"Beacon.glb?v=12531a2b3ee99302"},"Cache":{"url":"Cache.glb?v=abc1d9b2466f9db1"}};
+<script>window.DIRGE_BUILD={"version":"6443f5a","updated":"2026-12-30 10:32 UTC","notes":"Mastiff names, queued orders and armor stay aligned when you enlarge the roster text on smaller screens."};window.MODELS={"Mastiff":{"url":"Mastiff.glb?v=0b3543ad9bbcacc9"},"Stalker":{"url":"Stalker.glb?v=bcc6fabb7e10697a"},"Relic":{"url":"Relic.glb?v=2e8e543bac3bcc25"},"Crane":{"url":"Crane.glb?v=0cbf5a0cafdb0877"},"Wrecker":{"url":"Wrecker.glb?v=9efecba6e6ecaabe"},"Beacon":{"url":"Beacon.glb?v=12531a2b3ee99302"},"Cache":{"url":"Cache.glb?v=abc1d9b2466f9db1"}};
 // Operation Iron Wake. Each cue is a speaker label and a single subtitle.
 window.RADIO = {
   start:   ["Vale", "Twelve miners missing. Escort the Mule to Seven. We need that recording."],
